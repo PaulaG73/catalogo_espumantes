@@ -1,0 +1,272 @@
+<template>
+  <section id="seleccion" class="seleccion" aria-roledescription="carrusel" aria-label="Espumantes">
+    <div class="encabezado">
+      <p class="etiqueta">Nuestros espumantes</p>
+    </div>
+
+    <div
+      class="escenario"
+      @touchstart.passive="alToqueInicio"
+      @touchend.passive="alToqueFin"
+    >
+      <button class="flecha anterior" type="button" aria-label="Anterior" @click="ir(-1)">
+        <span aria-hidden="true">‹</span>
+      </button>
+
+      <div class="marco">
+        <Transition :name="direccion">
+          <WineCard :key="actual.nombre + actual.vina" :vino="actual" />
+        </Transition>
+      </div>
+
+      <button class="flecha siguiente" type="button" aria-label="Siguiente" @click="ir(1)">
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <div class="pie-carrusel">
+      <p class="contador" aria-live="polite">
+        {{ indice + 1 }} / {{ vinos.length }}
+        <span class="nombre-actual">{{ actual.nombre }}</span>
+      </p>
+      <div class="puntos" role="tablist" aria-label="Elegir espumante">
+        <button
+          v-for="(vino, i) in vinos"
+          :key="vino.nombre + vino.vina"
+          class="punto"
+          :class="{ activo: i === indice }"
+          type="button"
+          role="tab"
+          :aria-selected="i === indice"
+          :aria-label="`${vino.vina} ${vino.nombre}`"
+          @click="irA(i)"
+        ></button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+import lista from "@/data/espumantes.json";
+import WineCard from "@/components/WineCard.vue";
+
+export default {
+  name: "WineCarousel",
+  components: { WineCard },
+  data() {
+    return {
+      indice: 0,
+      direccion: "siguiente",
+      tactoX: 0,
+    };
+  },
+  computed: {
+    vinos() {
+      return lista;
+    },
+    actual() {
+      return this.vinos[this.indice];
+    },
+  },
+  mounted() {
+    window.addEventListener("keydown", this.alTeclado);
+  },
+  beforeUnmount() {
+    window.removeEventListener("keydown", this.alTeclado);
+  },
+  methods: {
+    ir(delta) {
+      const total = this.vinos.length;
+      this.direccion = delta > 0 ? "siguiente" : "anterior";
+      this.indice = (this.indice + delta + total) % total;
+    },
+    irA(i) {
+      if (i === this.indice) return;
+      this.direccion = i > this.indice ? "siguiente" : "anterior";
+      this.indice = i;
+    },
+    alTeclado(evento) {
+      if (evento.key === "ArrowRight") this.ir(1);
+      if (evento.key === "ArrowLeft") this.ir(-1);
+    },
+    alToqueInicio(evento) {
+      this.tactoX = evento.changedTouches[0].clientX;
+    },
+    alToqueFin(evento) {
+      const delta = evento.changedTouches[0].clientX - this.tactoX;
+      if (Math.abs(delta) < 40) return;
+      this.ir(delta < 0 ? 1 : -1);
+    },
+  },
+};
+</script>
+
+<style scoped>
+.seleccion {
+  padding: 3.2rem 4vw 4.2rem;
+  background: #f3eee7;
+}
+
+.encabezado {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1080px;
+  margin: 0 auto 1.3rem;
+}
+
+.etiqueta {
+  margin: 0;
+  color: #1a1214;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.escenario {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "anterior marco siguiente";
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.anterior {
+  grid-area: anterior;
+}
+
+.siguiente {
+  grid-area: siguiente;
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(110, 36, 51, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: #6e2433;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.flecha:hover,
+.flecha:focus-visible {
+  background: #6e2433;
+  color: #f6f1ea;
+  outline: none;
+}
+
+.marco {
+  position: relative;
+  grid-area: marco;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.pie-carrusel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.contador {
+  margin: 0;
+  color: #6d625c;
+  font-size: 0.92rem;
+}
+
+.nombre-actual {
+  margin-left: 0.45rem;
+  color: #1a1214;
+}
+
+.puntos {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.punto {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(110, 36, 51, 0.28);
+  cursor: pointer;
+}
+
+.punto.activo {
+  background: #6e2433;
+  transform: scale(1.15);
+}
+
+.punto:focus-visible {
+  outline: 2px solid #6e2433;
+  outline-offset: 3px;
+}
+
+.siguiente-enter-active,
+.siguiente-leave-active,
+.anterior-enter-active,
+.anterior-leave-active {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.siguiente-enter-from,
+.anterior-leave-to {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.siguiente-leave-to,
+.anterior-enter-from {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+
+.siguiente-leave-active,
+.anterior-leave-active {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .seleccion {
+    padding: 2.2rem 1rem 3rem;
+  }
+
+  .escenario {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "marco marco"
+      "anterior siguiente";
+    justify-items: center;
+    gap: 0.8rem;
+  }
+
+  .marco {
+    min-height: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siguiente-enter-active,
+  .siguiente-leave-active,
+  .anterior-enter-active,
+  .anterior-leave-active {
+    transition: none;
+  }
+}
+</style>
