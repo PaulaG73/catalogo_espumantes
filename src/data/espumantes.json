@@ -48,6 +48,22 @@
     "foto": "/ai_brut_375.png"
   },
   {
+    "id": 9,
+    "vina": "Viña María Isabel",
+    "nombre": "Sol Violeta",
+    "subnombre": "",
+    "metodo": "Champenoise",
+    "categoria": "Nature",
+    "variedades": "100% Moscatel de Alejandría",
+    "contenido": "750 ml",
+    "origen": "Valle del Itata",
+    "vintage": "2017",
+    "nota": "Última cosecha tras incendio de 2025 en la zona sur. Una joya. Últimas botellas disponibles.",
+    "precio": "17990",
+    "precioSeis": "90000",
+    "foto": "/sol_violeta.png"
+  },
+  {
     "id": 4,
     "vina": "Mujer Andina Wines",
     "nombre": "Grand Levita Brut Rosé",
@@ -124,20 +140,5 @@
     "precio": "35990",
     "precioSeis": "168000",
     "foto": "/gl_gin_edition.png"
-  },
-  {"id": 9,
-    "vina": "Viña María Isabel",
-    "nombre": "Sol Violeta",
-    "subnombre": "",
-    "metodo": "Champenoise",
-    "categoria": "Nature",
-    "variedades": "100% Moscatel de Alejandría",
-    "contenido": "750 ml",
-    "origen": "Valle del Itata",
-    "vintage": "2017",
-    "nota": "Última cosecha tras incendio de 2025 en la zona sur. Una joya. Últimas botellas disponibles.",
-    "precio": "17990",
-    "precioSeis": "90000",
-    "foto": "/sol_violeta.png"
-  } 
+  }
 ]
