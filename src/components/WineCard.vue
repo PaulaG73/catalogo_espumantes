@@ -7,7 +7,10 @@
       <p class="vina">{{ vino.vina }}</p>
       <h2>{{ vino.nombre }}</h2>
       <p v-if="vino.subnombre" class="subnombre">{{ vino.subnombre }}</p>
-      <p class="precio">{{ precioFormateado }}</p>
+      <p class="precio">
+        <span>{{ precioFormateado }}</span>
+        <span class="precio-seis">6 x {{ precioSeisFormateado }}</span>
+      </p>
       <dl>
         <div>
           <dt>Método</dt>
@@ -17,21 +20,25 @@
           <dt>Categoría</dt>
           <dd>{{ vino.categoria }}</dd>
         </div>
-        <div>
+        <div :class="{ ancho: variasVariedades }">
           <dt>Variedades</dt>
-          <dd>{{ vino.variedades }}</dd>
+          <dd :class="{ 'una-linea': variasVariedades }">{{ vino.variedades }}</dd>
         </div>
-        <div v-if="vino.contenido">
-          <dt>Contenido</dt>
-          <dd>{{ vino.contenido }}</dd>
-        </div>
-        <div>
+        <div :class="{ ancho: variosValles }">
           <dt>Origen</dt>
-          <dd>{{ vino.origen }}</dd>
+          <dd :class="{ 'una-linea': variosValles }">{{ vino.origen }}</dd>
         </div>
         <div class="ancho">
-          <dt>Vintage</dt>
-          <dd>{{ vino.vintage }}</dd>
+          <div class="pie">
+            <div>
+              <dt>Vintage</dt>
+              <dd>{{ vino.vintage }}</dd>
+            </div>
+            <div v-if="vino.contenido">
+              <dt>Contenido</dt>
+              <dd>{{ vino.contenido }}</dd>
+            </div>
+          </div>
           <p v-if="vino.nota" class="nota">{{ vino.nota }}</p>
         </div>
       </dl>
@@ -48,13 +55,32 @@ export default {
       required: true,
     },
   },
-  computed: {
-    precioFormateado() {
+  methods: {
+    tieneVarios(texto) {
+      return /\se\s|\sy\s|,/.test(texto || "");
+    },
+    formatearPrecio(valor) {
+      const numero = Number(String(valor || "").replace(/\./g, ""));
+      if (!numero) return "";
       return new Intl.NumberFormat("es-CL", {
         style: "currency",
         currency: "CLP",
         maximumFractionDigits: 0,
-      }).format(this.vino.precio);
+      }).format(numero);
+    },
+  },
+  computed: {
+    precioFormateado() {
+      return this.formatearPrecio(this.vino.precio);
+    },
+    precioSeisFormateado() {
+      return this.formatearPrecio(this.vino.precioSeis) || "$";
+    },
+    variosValles() {
+      return this.tieneVarios(this.vino.origen);
+    },
+    variasVariedades() {
+      return this.tieneVarios(this.vino.variedades);
     },
   },
 };
@@ -126,12 +152,25 @@ h2 {
 }
 
 .precio {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
   margin: 0.85rem 0 1.4rem;
   color: #6e2433;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 2rem;
   font-weight: 600;
   line-height: 1;
+}
+
+.precio-seis {
+  margin-left: auto;
+  color: #8a7b72;
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 dl {
@@ -143,6 +182,12 @@ dl {
 
 .ancho {
   grid-column: 1 / -1;
+}
+
+.pie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.4rem;
 }
 
 dt {
@@ -158,6 +203,10 @@ dd {
   color: #2a2220;
   font-size: 1.02rem;
   line-height: 1.35;
+}
+
+.una-linea {
+  white-space: nowrap;
 }
 
 .nota {

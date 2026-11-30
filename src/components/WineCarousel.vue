@@ -15,7 +15,7 @@
 
       <div class="marco">
         <Transition :name="direccion">
-          <WineCard :key="actual.nombre + actual.vina" :vino="actual" />
+          <WineCard :key="actual.id" :vino="actual" />
         </Transition>
       </div>
 
@@ -32,7 +32,7 @@
       <div class="puntos" role="tablist" aria-label="Elegir espumante">
         <button
           v-for="(vino, i) in vinos"
-          :key="vino.nombre + vino.vina"
+          :key="vino.id"
           class="punto"
           :class="{ activo: i === indice }"
           type="button"
