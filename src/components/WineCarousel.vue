@@ -4,6 +4,32 @@
       <p class="etiqueta">Nuestros espumantes</p>
     </div>
 
+    <div class="controles">
+      <div class="fila">
+        <button class="flecha" type="button" aria-label="Anterior" @click="ir(-1)">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <p class="contador">
+          {{ indice + 1 }} / {{ vinos.length }}
+          <span class="nombre-actual">{{ actual.nombre }}</span>
+        </p>
+        <button class="flecha" type="button" aria-label="Siguiente" @click="ir(1)">
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+      <div class="puntos">
+        <button
+          v-for="(vino, i) in vinos"
+          :key="vino.id"
+          class="punto"
+          :class="{ activo: i === indice }"
+          type="button"
+          :aria-label="`${vino.vina} ${vino.nombre}`"
+          @click="irA(i)"
+        ></button>
+      </div>
+    </div>
+
     <div
       class="escenario"
       @touchstart.passive="alToqueInicio"
@@ -113,7 +139,32 @@ export default {
   justify-content: space-between;
   gap: 1rem;
   max-width: 1080px;
-  margin: 0 auto 1.3rem;
+  margin: 0 auto 0.85rem;
+}
+
+.controles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 1080px;
+  margin: 0 auto 1.45rem;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.fila .flecha {
+  flex-shrink: 0;
+}
+
+.fila .contador {
+  min-width: 11rem;
+  text-align: center;
 }
 
 .etiqueta {

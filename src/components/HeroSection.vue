@@ -10,14 +10,20 @@
     <div class="texto">
       <p class="sobre">Para brindar y compartir</p>
       <h1>Alegría entre burbujas</h1>
-      <a class="bajar" href="#seleccion">Haz tu selección</a>
+      <div class="acciones">
+        <a class="bajar" href="#seleccion">Revisa el catálogo</a>
+        <PedidoWhatsapp />
+      </div>
     </div>
   </section>
 </template>
 
 <script>
+import PedidoWhatsapp from "@/components/PedidoWhatsapp.vue";
+
 export default {
   name: "HeroSection",
+  components: { PedidoWhatsapp },
 };
 </script>
 
@@ -89,9 +95,16 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
 .bajar {
   display: inline-block;
-  margin-top: 1.6rem;
   padding: 0.7rem 1.15rem;
   border: 1px solid rgba(246, 241, 234, 0.55);
   border-radius: 999px;

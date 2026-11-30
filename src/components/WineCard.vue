@@ -42,13 +42,17 @@
           <p v-if="vino.nota" class="nota">{{ vino.nota }}</p>
         </div>
       </dl>
+      <PedidoWhatsapp class="pedir" />
     </div>
   </article>
 </template>
 
 <script>
+import PedidoWhatsapp from "@/components/PedidoWhatsapp.vue";
+
 export default {
   name: "WineCard",
+  components: { PedidoWhatsapp },
   props: {
     vino: {
       type: Object,
@@ -91,7 +95,7 @@ export default {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 540px;
-  background: #fffdfb;
+  background: #f7f2eb;
   border: 1px solid rgba(26, 18, 20, 0.08);
   border-radius: 18px;
   overflow: hidden;
@@ -122,6 +126,8 @@ export default {
   flex-direction: column;
   justify-content: center;
   padding: 2.4rem 2.5rem;
+  background: #fffdfb;
+  border-radius: 18px;
   text-align: left;
 }
 
@@ -215,6 +221,11 @@ dd {
   font-size: 0.98rem;
   font-style: italic;
   line-height: 1.45;
+}
+
+.pedir {
+  align-self: flex-start;
+  margin-top: 1.5rem;
 }
 
 @media (max-width: 800px) {
