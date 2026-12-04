@@ -2,6 +2,7 @@
   <section id="seleccion" class="seleccion" aria-roledescription="carrusel" aria-label="Espumantes">
     <div class="encabezado">
       <p class="etiqueta">Nuestros espumantes</p>
+      <VolverCatalogo />
     </div>
 
     <div class="controles">
@@ -74,11 +75,12 @@
 
 <script>
 import lista from "@/data/espumantes.json";
+import VolverCatalogo from "@/components/VolverCatalogo.vue";
 import WineCard from "@/components/WineCard.vue";
 
 export default {
   name: "WineCarousel",
-  components: { WineCard },
+  components: { VolverCatalogo, WineCard },
   data() {
     return {
       indice: 0,
@@ -135,9 +137,10 @@ export default {
 
 .encabezado {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem 1rem;
   max-width: 1080px;
   margin: 0 auto 0.85rem;
 }

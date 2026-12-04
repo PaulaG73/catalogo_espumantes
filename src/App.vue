@@ -1,15 +1,18 @@
 <template>
+  <VolverCatalogo variante="fijo" />
   <router-view />
   <SiteFooter />
 </template>
 
 <script>
 import SiteFooter from "@/components/SiteFooter.vue";
+import VolverCatalogo from "@/components/VolverCatalogo.vue";
 
 export default {
   name: "App",
   components: {
     SiteFooter,
+    VolverCatalogo,
   },
 };
 </script>

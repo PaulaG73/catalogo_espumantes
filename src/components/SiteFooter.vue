@@ -1,12 +1,16 @@
 <template>
   <footer class="pie">
+    <VolverCatalogo />
     <p>© PWebDev 2026 · Todos los derechos reservados</p>
   </footer>
 </template>
 
 <script>
+import VolverCatalogo from "@/components/VolverCatalogo.vue";
+
 export default {
   name: "SiteFooter",
+  components: { VolverCatalogo },
 };
 </script>
 
@@ -16,6 +20,16 @@ export default {
   background: #0c0c0c;
   color: #f6f1ea;
   text-align: center;
+}
+
+.pie :deep(.volver) {
+  margin-bottom: 0.75rem;
+  color: #f6f1ea;
+}
+
+.pie :deep(.volver:hover),
+.pie :deep(.volver:focus-visible) {
+  color: #e4d2b0;
 }
 
 .pie p {
