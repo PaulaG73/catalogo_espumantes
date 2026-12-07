@@ -2,6 +2,30 @@
   <article class="carta">
     <div class="foto">
       <img :src="vino.foto" :alt="`Botella de ${vino.nombre}`" />
+      <div class="sumar-foto">
+        <p class="sumar-leyenda">Agregar al carro</p>
+        <div class="unidades">
+          <button
+            class="paso"
+            type="button"
+            :disabled="!enCaja"
+            :aria-label="`Quitar un ${vino.nombre} del carro`"
+            @click="restar"
+          >
+            −
+          </button>
+          <span class="numero">{{ enCaja }}</span>
+          <button
+            class="paso"
+            type="button"
+            :disabled="!puedeAgregar"
+            :aria-label="`Agregar un ${vino.nombre} al carro`"
+            @click="sumar"
+          >
+            +
+          </button>
+        </div>
+      </div>
     </div>
     <div class="datos">
       <p class="vina">{{ vino.vina }}</p>
@@ -161,6 +185,10 @@ export default {
   transform: translateX(-50%);
   object-fit: contain;
   object-position: center;
+}
+
+.sumar-foto {
+  display: none;
 }
 
 .datos {
@@ -349,7 +377,51 @@ dd {
   }
 
   .foto {
-    height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 520px;
+    padding: 1.35rem 0.85rem 1.35rem 0.4rem;
+  }
+
+  .foto img {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    height: 100%;
+    width: auto;
+    max-width: 62%;
+    transform: none;
+  }
+
+  .sumar-foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 6.6rem;
+    flex-shrink: 0;
+  }
+
+  .sumar-leyenda {
+    margin: 0;
+    color: #6e2433;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .sumar-foto .paso {
+    width: 2.45rem;
+    height: 2.45rem;
+    background: #fffdfb;
+    font-size: 1.25rem;
   }
 
   .datos {
