@@ -111,7 +111,7 @@ export default {
       return [
         "Hola Vinóloga, te escribo desde tu catálogo de espumantes, quisiera hacer un pedido.",
         "",
-        "Mi caja:",
+        "Mi pedido:",
         detalle,
         "",
         `Total: ${this.totalFormateado}`,
@@ -183,29 +183,45 @@ export default {
 }
 
 .carrito svg {
-  width: 1.65rem;
-  height: 1.65rem;
+  width: 2.85rem;
+  height: 2.85rem;
 }
 
 .cuenta {
   position: absolute;
-  top: -0.38rem;
-  right: -0.62rem;
-  min-width: 1.05rem;
-  height: 1.05rem;
-  padding: 0 0.22rem;
+  top: -0.35rem;
+  right: -0.7rem;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
   border-radius: 999px;
   background: #2a2422;
   color: #cbbba8;
-  font-size: 0.68rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  line-height: 1.05rem;
+  line-height: 1.4rem;
   text-align: center;
 }
 
 .cuenta.activa {
   background: #6e2433;
   color: #f6f1ea;
+}
+
+@media (max-width: 720px) {
+  .carrito svg {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .cuenta {
+    top: -0.22rem;
+    right: -0.48rem;
+    min-width: 1.55rem;
+    height: 1.55rem;
+    font-size: 0.95rem;
+    line-height: 1.55rem;
+  }
 }
 
 .catalogo {
