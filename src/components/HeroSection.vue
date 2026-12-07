@@ -12,18 +12,14 @@
       <h1>Alegría entre burbujas</h1>
       <div class="acciones">
         <a class="bajar" href="#seleccion">Revisa el catálogo</a>
-        <PedidoWhatsapp />
       </div>
     </div>
   </section>
 </template>
 
 <script>
-import PedidoWhatsapp from "@/components/PedidoWhatsapp.vue";
-
 export default {
   name: "HeroSection",
-  components: { PedidoWhatsapp },
 };
 </script>
 

@@ -114,6 +114,7 @@ export default {
       this.indice = i;
     },
     alTeclado(evento) {
+      if (this.$store.state.caja.abierta) return;
       if (evento.key === "ArrowRight") this.ir(1);
       if (evento.key === "ArrowLeft") this.ir(-1);
     },

@@ -9,7 +9,10 @@
       <p v-if="vino.subnombre" class="subnombre">{{ vino.subnombre }}</p>
       <p class="precio">
         <span>{{ precioFormateado }}</span>
-        <span class="precio-seis">6 x {{ precioSeisFormateado }}</span>
+        <span class="caja">
+          <span class="precio-seis">6 x {{ precioSeisFormateado }}</span>
+          <span v-if="precioBotellaSeisFormateado" class="precio-botella">{{ precioBotellaSeisFormateado }} c/u</span>
+        </span>
       </p>
       <dl>
         <div>
@@ -42,49 +45,88 @@
           <p v-if="vino.nota" class="nota">{{ vino.nota }}</p>
         </div>
       </dl>
-      <PedidoWhatsapp class="pedir" />
+      <div class="acciones">
+        <div class="unidades">
+          <button
+            class="paso"
+            type="button"
+            :disabled="!enCaja"
+            :aria-label="`Quitar un ${vino.nombre}`"
+            @click="restar"
+          >
+            −
+          </button>
+          <span class="numero">{{ enCaja }}</span>
+          <button
+            class="paso"
+            type="button"
+            :disabled="!puedeAgregar"
+            :aria-label="`Agregar un ${vino.nombre}`"
+            @click="sumar"
+          >
+            +
+          </button>
+        </div>
+        <p class="en-caja">{{ avisoCaja }}</p>
+        <PideCaja class="pedir" />
+      </div>
     </div>
   </article>
 </template>
 
 <script>
-import PedidoWhatsapp from "@/components/PedidoWhatsapp.vue";
+import { mapState } from "vuex";
+import PideCaja from "@/components/PideCaja.vue";
+import { formatearPrecio } from "@/utils/precio";
 
 export default {
   name: "WineCard",
-  components: { PedidoWhatsapp },
+  components: { PideCaja },
   props: {
     vino: {
       type: Object,
       required: true,
     },
   },
-  methods: {
-    tieneVarios(texto) {
-      return /\se\s|\sy\s|,/.test(texto || "");
-    },
-    formatearPrecio(valor) {
-      const numero = Number(String(valor || "").replace(/\./g, ""));
-      if (!numero) return "";
-      return new Intl.NumberFormat("es-CL", {
-        style: "currency",
-        currency: "CLP",
-        maximumFractionDigits: 0,
-      }).format(numero);
-    },
-  },
   computed: {
+    ...mapState("caja", ["lineas"]),
+    enCaja() {
+      return this.lineas.filter((linea) => linea.id === this.vino.id).length;
+    },
+    puedeAgregar() {
+      return Number(String(this.vino.precio || "").replace(/\./g, ""));
+    },
+    avisoCaja() {
+      const total = this.lineas.length;
+      if (!total) return "El carro está vacío";
+      return total === 1 ? "Lleva 1 botella" : `Lleva ${total} botellas`;
+    },
     precioFormateado() {
       return this.formatearPrecio(this.vino.precio);
     },
     precioSeisFormateado() {
       return this.formatearPrecio(this.vino.precioSeis) || "$";
     },
+    precioBotellaSeisFormateado() {
+      return this.formatearPrecio(this.vino.precioBotellaSeis);
+    },
     variosValles() {
       return this.tieneVarios(this.vino.origen);
     },
     variasVariedades() {
       return this.tieneVarios(this.vino.variedades);
+    },
+  },
+  methods: {
+    tieneVarios(texto) {
+      return /\se\s|\sy\s|,/.test(texto || "");
+    },
+    formatearPrecio,
+    sumar() {
+      this.$store.commit("caja/agregar", this.vino);
+    },
+    restar() {
+      this.$store.commit("caja/quitarUna", this.vino.id);
     },
   },
 };
@@ -170,13 +212,28 @@ h2 {
   line-height: 1;
 }
 
-.precio-seis {
+.caja {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
   margin-left: auto;
+}
+
+.precio-seis,
+.precio-botella {
   color: #8a7b72;
   font-family: "Outfit", "Segoe UI", sans-serif;
-  font-size: 0.95rem;
   font-weight: 400;
   white-space: nowrap;
+}
+
+.precio-seis {
+  font-size: 0.95rem;
+}
+
+.precio-botella {
+  font-size: 0.82rem;
 }
 
 dl {
@@ -223,9 +280,66 @@ dd {
   line-height: 1.45;
 }
 
-.pedir {
-  align-self: flex-start;
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
   margin-top: 1.5rem;
+}
+
+.unidades {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.paso {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #6e2433;
+  border-radius: 50%;
+  background: transparent;
+  color: #6e2433;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.paso:hover,
+.paso:focus-visible {
+  background: #6e2433;
+  color: #f6f1ea;
+  outline: none;
+}
+
+.paso:disabled {
+  border-color: rgba(110, 36, 51, 0.35);
+  color: rgba(110, 36, 51, 0.45);
+  cursor: default;
+}
+
+.paso:disabled:hover {
+  background: transparent;
+  color: rgba(110, 36, 51, 0.45);
+}
+
+.numero {
+  min-width: 1rem;
+  color: #1a1214;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.en-caja {
+  margin: 0;
+  color: #8a7b72;
+  font-size: 0.78rem;
+}
+
+.pedir {
+  margin-top: 0.25rem;
 }
 
 @media (max-width: 800px) {

@@ -13,6 +13,7 @@
     "nota": "Endulzado con flor de hibisco, flor de sauco y murta. Zero azúcar en el licor de expedición, pero con la sensación de dulzor de 10 gr/litro. Vegano y libre de gluten. ",
     "precio": "13990",
     "precioSeis": "72000",
+    "precioBotellaSeis": "12000",
     "foto": "/Livianita-botella-1.png"
   },
   {
@@ -29,6 +30,7 @@
     "nota": "Cofermentado. Fresco y fácil de tomar. Sensación de dulzor de 7 gr/litro. La Guía de Espumantes de Boetsch lo eligió “El Mejor” en 2023 y 2024.",
     "precio": "14990",
     "precioSeis": "72000",
+    "precioBotellaSeis": "12000",
     "foto": "/ai_brut_750.png"
   },
   {
@@ -45,6 +47,7 @@
     "nota": "Cofermentado. Mismo estilo del Ai Brut de siempre, pero es una edición especial del Itata.",
     "precio": "8990",
     "precioSeis": "42000",
+    "precioBotellaSeis": "7000",
     "foto": "/ai_brut_375.png"
   },
   {
@@ -61,6 +64,7 @@
     "nota": "Última cosecha tras incendio de 2025 en la zona sur. Una joya. Últimas botellas disponibles.",
     "precio": "17990",
     "precioSeis": "90000",
+    "precioBotellaSeis": "15000",
     "foto": "/sol_violeta.png"
   },
   {
@@ -77,6 +81,7 @@
     "nota": "Cofermentado de uvas orgánicas Syrah de Pirque y Chardonnay de Peralillo. Sensación de dulzor de 8 gr/litro. 36 meses sobre las lías.",
     "precio": "24990",
     "precioSeis": "120000",
+    "precioBotellaSeis": "20000",
     "foto": "/gl_brut_750.png"
   },
   {
@@ -93,6 +98,7 @@
     "nota": "Cofermentado de uvas orgánicas Syrah de Pirque y Chardonnay de Peralillo. Sensación de dulzor de 8 gr/litro. 36 meses sobre las lías.",
     "precio": "14990",
     "precioSeis": "72000",
+    "precioBotellaSeis": "12000",
     "foto": "/gl_brut_375.png"
   },
   {
@@ -109,6 +115,7 @@
     "nota": "Cofermentado de 2 cepas de origen español, muy escasas en Chile. Primer espumante Blanc de Blancs (espumante blanco de uvas blancas) de Mujer Andina. 38 meses sobre las lías.",
     "precio": "34990",
     "precioSeis": "160000",
+    "precioBotellaSeis": "26667",
     "foto": "/gl_albariño.png"
   },
   {"id": 7,
@@ -124,6 +131,7 @@
     "nota": "Espumante de Syrah hecho con método Champenoise con 42 meses de guarda sobre lías,  fue el primer espumante rosé hecho en Chile, totalmente orgánico. 95 puntos en Santiago Tasting Espumantes 2023.",
     "precio": "34990",
     "precioSeis": "160000",
+    "precioBotellaSeis": "26667",
     "foto": "/gl_syrah.png"
   },
   {"id": 8,
@@ -139,6 +147,7 @@
     "nota": "La misma base que el Grand Levita Syrah orgánico Nature 2019, pero con una innovación: el licor de expedición lleva gin nativo y una hierba recolectada por mujeres en el desierto de Atacama.",
     "precio": "35990",
     "precioSeis": "168000",
+    "precioBotellaSeis": "28000",
     "foto": "/gl_gin_edition.png"
   }
 ]

@@ -1,18 +1,18 @@
 <template>
-  <VolverCatalogo variante="fijo" />
+  <BarraSuperior />
   <router-view />
   <SiteFooter />
 </template>
 
 <script>
+import BarraSuperior from "@/components/BarraSuperior.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
-import VolverCatalogo from "@/components/VolverCatalogo.vue";
 
 export default {
   name: "App",
   components: {
+    BarraSuperior,
     SiteFooter,
-    VolverCatalogo,
   },
 };
 </script>
