@@ -86,6 +86,9 @@ export default {
       indice: 0,
       direccion: "siguiente",
       tactoX: 0,
+      tactoY: 0,
+      tactoEnControl: false,
+      tactoListo: true,
     };
   },
   computed: {
@@ -101,6 +104,7 @@ export default {
   },
   beforeUnmount() {
     window.removeEventListener("keydown", this.alTeclado);
+    window.clearTimeout(this.tactoTemporizador);
   },
   methods: {
     ir(delta) {
@@ -119,12 +123,32 @@ export default {
       if (evento.key === "ArrowLeft") this.ir(-1);
     },
     alToqueInicio(evento) {
-      this.tactoX = evento.changedTouches[0].clientX;
+      if (!this.enPantallaChica()) return;
+      const toque = evento.changedTouches[0];
+      this.tactoX = toque.clientX;
+      this.tactoY = toque.clientY;
+      this.tactoEnControl = Boolean(
+        evento.target.closest("button, a, input, textarea, select")
+      );
     },
     alToqueFin(evento) {
-      const delta = evento.changedTouches[0].clientX - this.tactoX;
-      if (Math.abs(delta) < 40) return;
-      this.ir(delta < 0 ? 1 : -1);
+      if (!this.enPantallaChica() || !this.tactoListo || this.tactoEnControl) return;
+      if (this.$store.state.caja.abierta) return;
+      const toque = evento.changedTouches[0];
+      const horizontal = toque.clientX - this.tactoX;
+      const vertical = toque.clientY - this.tactoY;
+      const ancho = evento.currentTarget.clientWidth || 360;
+      const minimo = Math.min(200, Math.max(120, ancho * 0.34));
+      if (Math.abs(horizontal) < minimo) return;
+      if (Math.abs(horizontal) < Math.abs(vertical) * 1.6) return;
+      this.tactoListo = false;
+      this.tactoTemporizador = window.setTimeout(() => {
+        this.tactoListo = true;
+      }, 700);
+      this.ir(horizontal < 0 ? 1 : -1);
+    },
+    enPantallaChica() {
+      return window.matchMedia("(max-width: 800px)").matches;
     },
   },
 };
@@ -313,6 +337,17 @@ export default {
   .marco {
     min-height: 0;
     width: 100%;
+  }
+
+  .escenario {
+    touch-action: pan-y;
+  }
+
+  .siguiente-enter-active,
+  .siguiente-leave-active,
+  .anterior-enter-active,
+  .anterior-leave-active {
+    transition-duration: 0.48s;
   }
 }
 

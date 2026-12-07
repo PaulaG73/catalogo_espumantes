@@ -22,6 +22,7 @@
         <circle cx="17.2" cy="19.4" r="1.35" fill="currentColor" stroke="none" />
       </svg>
       <span class="cuenta" :class="{ activa: cantidad > 0 }">{{ cantidad }}</span>
+      <span class="pista" aria-hidden="true">Revisa tu pedido aquí</span>
     </button>
     <a class="catalogo" href="https://catalogovinologa.netlify.app">Ir al catálogo Vinóloga 2026</a>
   </header>
@@ -198,6 +199,32 @@ export default {
 .carrito:focus-visible {
   color: #f6f1ea;
   outline: none;
+}
+
+.pista {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 0;
+  z-index: 2;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: #f6f1ea;
+  color: #1a1214;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-0.2rem);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.carrito:hover .pista,
+.carrito:focus-visible .pista {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .carrito svg {
