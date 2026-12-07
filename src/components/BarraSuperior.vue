@@ -1,9 +1,13 @@
 <template>
   <header class="barra">
-    <p
+    <button
       class="carrito"
+      type="button"
+      aria-haspopup="dialog"
+      :aria-expanded="abierta"
       aria-live="polite"
-      :aria-label="`${cantidad} ${cantidad === 1 ? 'botella' : 'botellas'}`"
+      :aria-label="`Ver tu pedido, ${cantidad} ${cantidad === 1 ? 'botella' : 'botellas'}`"
+      @click="abrir"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -18,7 +22,7 @@
         <circle cx="17.2" cy="19.4" r="1.35" fill="currentColor" stroke="none" />
       </svg>
       <span class="cuenta" :class="{ activa: cantidad > 0 }">{{ cantidad }}</span>
-    </p>
+    </button>
     <a class="catalogo" href="https://catalogovinologa.netlify.app">Ir al catálogo Vinóloga 2026</a>
   </header>
 
@@ -142,6 +146,9 @@ export default {
     cerrar() {
       this.$store.commit("caja/cerrar");
     },
+    abrir() {
+      this.$store.commit("caja/abrir");
+    },
     quitar(id) {
       this.$store.commit("caja/quitarUna", id);
     },
@@ -179,7 +186,18 @@ export default {
   position: relative;
   display: inline-flex;
   margin: 0 0.35rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #e4d2b0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.carrito:hover,
+.carrito:focus-visible {
+  color: #f6f1ea;
+  outline: none;
 }
 
 .carrito svg {
